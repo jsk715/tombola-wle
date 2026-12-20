@@ -20,6 +20,12 @@ async function loadConfig() {
   $("#nb").textContent = cfg.participants.toLocaleString("fr-FR");
   $("#closeTxt").textContent = new Date(cfg.closeAt).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Porto-Novo" });
   countdown($("#count"), cfg.closeAt, { onEnd: closed });
+  if (cfg.kkiapay.sandbox) {
+    const demo = document.createElement("div");
+    demo.className = "glass"; demo.style.cssText = "padding:12px 14px;margin-top:14px;font-size:13px;border-color:rgba(247,194,30,.9)";
+    demo.innerHTML = "<b>Version d'essai.</b> Aucun vrai paiement : pour tester, utilise le numéro <b>97000000</b> dans la fenêtre de paiement. Les tickets d'essai seront effacés avant l'ouverture officielle.";
+    document.querySelector(".nav").after(demo);
+  }
   if (!cfg.open) closed();
   else if (!cfg.kkiapay.ready) { btn.disabled = true; showMsg(msg, "Le paiement est en cours de configuration. Reviens très bientôt.", "info"); }
 }
