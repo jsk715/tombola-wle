@@ -45,7 +45,8 @@ async function start() {
   $("#auth").classList.toggle("hidden", !!me);
   $("#dash").classList.toggle("hidden", !me);
   if (!me) return;
-  $("#who").textContent = `${me.email} · ${me.role === "draw" ? "responsable du tirage" : "lecture"}`;
+  $("#who").textContent = `${me.email} · ${me.role === "draw" ? "responsable (tous les droits)" : "consultation"}`;
+  document.body.classList.toggle("readonly", me.role !== "draw");
   await refresh();
   clearInterval(timer); timer = setInterval(() => refresh().catch(() => {}), 20000);
 }
@@ -77,6 +78,7 @@ function renderDraw(o) {
     return;
   }
   if (!d.frozenAt) {
+    if (me.role !== "draw") { box.innerHTML = `Liste non figée. Gel automatique le ${dt(o.sales.freezeAt)}.`; return; }
     box.innerHTML = `Liste non figée. Gel possible à partir du ${dt(o.sales.freezeAt)} (15 min après la fermeture, pour les paiements en cours). Il se fait aussi automatiquement.
       <button class="btn sm" id="freezeBtn" style="margin-top:10px;width:100%">FIGER LA LISTE</button>`;
     $("#freezeBtn").onclick = () => act("/api/admin/freeze", {}, "Liste figée.");

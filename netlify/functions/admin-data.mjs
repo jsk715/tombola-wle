@@ -10,7 +10,8 @@ export default handler(["GET", "POST"], async (req, context) => {
   const url = new URL(req.url);
   const action = url.pathname.split("/").pop();
   const ip = clientIp(req, context);
-  const admin = await requireAdmin(req, { role: action === "draw" ? "draw" : undefined });
+  // Seul le responsable (rôle "draw") peut modifier ou exporter ; les autres admins consultent.
+  const admin = await requireAdmin(req, { role: req.method === "POST" || action === "export" ? "draw" : undefined });
   await autoFreeze();
 
   if (req.method === "GET" && action === "overview") {

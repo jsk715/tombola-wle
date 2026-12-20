@@ -25,3 +25,5 @@ td.mono{font-family:ui-monospace,monospace;white-space:nowrap}
 .mini{border:0;border-radius:8px;padding:5px 8px;font:700 11px Poppins;cursor:pointer;background:#e7f2ec;color:var(--gdeep);margin:2px}
 .mini.warn{background:#fde6df;color:#a3361b}
 .row2{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+
+.readonly .mini,.readonly a[href="/api/admin/export"]{display:none}
