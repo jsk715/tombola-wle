@@ -1,4 +1,6 @@
 import { api, $, showMsg, reveal, ticketHtml, store } from "./common.js";
+import { downloadTicketPdf } from "./ticket-pdf.js";
+let current = null;
 
 // Le jeton est dans le fragment (#t=…), jamais envoyé dans les journaux du serveur.
 const fromHash = new URLSearchParams(location.hash.slice(1)).get("t");
@@ -18,6 +20,7 @@ async function load() {
 function show(id) { ["loading", "none", "view"].forEach((x) => $("#" + x).classList.toggle("hidden", x !== id)); }
 
 function render(t) {
+  current = t;
   $("#tkHost").innerHTML = ticketHtml(t);
   $("#verifyLink").href = `/resultats?code=${encodeURIComponent(t.code)}`;
   $("#ch").textContent = `${t.chances} / ${t.maxChances}`;
@@ -39,13 +42,11 @@ $("#copyBtn").addEventListener("click", async () => {
 });
 
 $("#dl").addEventListener("click", async () => {
-  const el = $("#ticket"); const b = $("#dl"); b.disabled = true; b.textContent = "…";
-  const prev = el.style.transform; el.style.transform = "none";
-  try {
-    const url = await window.htmlToImage.toPng(el, { pixelRatio: 3, cacheBust: true });
-    const a = document.createElement("a"); a.href = url; a.download = "ticket-tombola-wle.png"; a.click();
-  } catch { showMsg($("#msg"), "Téléchargement impossible : fais une capture d'écran de ton ticket."); }
-  finally { el.style.transform = prev; b.disabled = false; b.textContent = "TÉLÉCHARGER"; }
+  if (!current) return;
+  const b = $("#dl"); b.disabled = true; b.textContent = "…";
+  try { await downloadTicketPdf(current); }
+  catch (e) { console.error(e); showMsg($("#msg"), "Téléchargement impossible. Réessaie, ou fais une capture d'écran de ton ticket."); }
+  finally { b.disabled = false; b.textContent = "TÉLÉCHARGER (PDF)"; }
 });
 
 load();
