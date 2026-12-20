@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Résultats · Tombola WE LOVE EYA</title>
+<meta name="theme-color" content="#0B5E3F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="glass nav">
+    <a class="brand" href="/"><span class="badge">WLE</span><span><small>TOMBOLA</small><b>WE LOVE EYA</b></span></a>
+    <div class="links"><a href="/">Accueil</a><a href="/ticket">Mon ticket</a><a href="/resultats" aria-current="page">Résultats</a></div>
+  </nav>
+
+  <section class="hero">
+    <div class="rv">
+      <h1 class="big" id="title">LE TIRAGE<br>ARRIVE <span>BIENTÔT</span></h1>
+      <p class="lead" id="sub">Tirage au sort le 25 décembre à 20h, en direct.</p>
+      <div class="count" id="count"></div>
+      <div class="glass card" style="margin-top:16px" id="results"></div>
+    </div>
+    <form class="glass card rv" id="vform" novalidate>
+      <h2>Vérifier un ticket</h2>
+      <label class="l" for="code">Code unique</label>
+      <input class="in mono" id="code" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off">
+      <button class="btn" type="submit">VÉRIFIER</button>
+      <div class="msg" id="vmsg" role="status"></div>
+      <p class="hint" style="margin-top:10px">Le QR code du ticket ouvre directement cette page avec le bon code.</p>
+    </form>
+  </section>
+  <section class="glass sec rv">
+    <h3>Pourquoi ce tirage est fiable</h3>
+    <ul class="rules">
+      <li>À la fermeture des ventes, la liste des tickets est figée et son empreinte numérique (SHA-256) est publiée ci-dessus. Après ça, personne ne peut ajouter ni retirer un participant sans que l'empreinte change.</li>
+      <li>Le tirage utilise un générateur aléatoire sécurisé, pondéré par le nombre de chances de chaque ticket.</li>
+      <li>Le tirage ne peut être lancé qu'une seule fois. Le résultat est enregistré définitivement.</li>
+    </ul>
+  </section>
+  <footer>Tombola WE LOVE EYA</footer>
+</div>
+<script type="module" src="/assets/resultats.js"></script>
+</body>
+</html>

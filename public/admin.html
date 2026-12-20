@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Tombola WE LOVE EYA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+<div class="wrap" style="max-width:1280px">
+  <!-- Connexion -->
+  <div id="auth" class="hidden" style="max-width:440px;margin:8vh auto 0">
+    <div class="glass card">
+      <div class="brand" style="margin-bottom:10px"><span class="badge">WLE</span><span><small>ESPACE</small><b>Admin tombola</b></span></div>
+      <div class="tabs"><button class="tab on" data-tab="login">Connexion</button><button class="tab" data-tab="setup">Première connexion</button></div>
+
+      <form id="loginForm" novalidate>
+        <label class="l">E-mail</label><input class="in" id="lEmail" type="email" autocomplete="username" required>
+        <label class="l">Mot de passe</label><input class="in" id="lPass" type="password" autocomplete="current-password" required>
+        <label class="l">Code à 6 chiffres (Google Authenticator)</label><input class="in mono" id="lCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+        <button class="btn" type="submit">SE CONNECTER</button>
+      </form>
+
+      <form id="setupForm" class="hidden" novalidate>
+        <p class="hint">À faire une seule fois par admin. Installe d'abord l'application Google Authenticator sur ton téléphone.</p>
+        <label class="l">E-mail autorisé</label><input class="in" id="sEmail" type="email" autocomplete="username" required>
+        <label class="l">Clé d'installation</label><input class="in" id="sKey" type="password" autocomplete="off" required>
+        <label class="l">Choisis ton mot de passe</label><input class="in" id="sPass" type="password" autocomplete="new-password" required>
+        <p class="hint">12 caractères minimum, avec majuscules, minuscules et chiffres.</p>
+        <button class="btn" type="submit">CONTINUER</button>
+      </form>
+
+      <div id="setupQr" class="hidden">
+        <p style="font-size:13.5px">Dans Google Authenticator, appuie sur « + » puis « Scanner un code QR ». Si tu configures depuis ce même téléphone, choisis « Saisir une clé » et colle la clé ci-dessous.</p>
+        <div class="tk-qr" id="qrBox" style="max-width:200px;margin:12px auto"></div>
+        <div class="hash" id="secretTxt"></div>
+        <label class="l">Code affiché dans l'application</label><input class="in mono" id="sCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <button class="btn" id="setupConfirm">ACTIVER MON ACCÈS</button>
+      </div>
+      <div class="msg" id="authMsg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Tableau de bord -->
+  <div id="dash" class="hidden">
+    <nav class="glass nav">
+      <div class="brand"><span class="badge">WLE</span><span><small>ADMIN</small><b>Tombola WE LOVE EYA</b></span></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="hint" id="who"></span><button class="btn sm ghost" id="logout">DÉCONNEXION</button></div>
+    </nav>
+
+    <div class="kpis">
+      <div class="glass kpi"><small>PARTICIPANTS</small><b id="kPaid">–</b><em id="kPaid24"></em></div>
+      <div class="glass kpi"><small>ENCAISSÉ</small><b id="kRev">–</b><em>FCFA, avant frais</em></div>
+      <div class="glass kpi"><small>CHANCES TOTALES</small><b id="kCh">–</b><em id="kPend"></em></div>
+      <div class="glass kpi"><small>VENTES</small><b id="kSales">–</b><em id="kClose"></em></div>
+    </div>
+
+    <div class="grid">
+      <div class="glass panel">
+        <div class="ph">
+          <b class="disp">Participants</b>
+          <div class="tools">
+            <select class="in sel" id="fStatus"><option value="paid">Payés</option><option value="pending">En attente</option><option value="late">Payés trop tard</option></select>
+            <input class="in" id="fQ" placeholder="Nom, n°, code, téléphone">
+            <a class="btn sm" href="/api/admin/export">EXPORT CSV</a>
+          </div>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>N°</th><th>Code</th><th>Nom</th><th>Tél.</th><th>Parrain</th><th>Filleuls</th><th>Chances</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn sm ghost" id="prev">←</button><button class="btn sm ghost" id="next">→</button></div>
+      </div>
+
+      <div class="side">
+        <div class="glass panel">
+          <b class="disp">Tirage au sort</b>
+          <div id="drawBox" style="margin-top:8px;font-size:13px"></div>
+        </div>
+        <div class="glass panel">
+          <b class="disp">Top parrains</b>
+          <div id="top" style="margin-top:8px;font-size:13px"></div>
+        </div>
+        <div class="glass panel">
+          <b class="disp">Paiements à régulariser</b>
+          <div id="orph" style="margin-top:8px;font-size:12.5px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="msg" id="dashMsg" role="alert"></div>
+  </div>
+</div>
+<script src="/assets/qrcode.js"></script>
+<script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

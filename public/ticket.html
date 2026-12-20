@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon ticket · Tombola WE LOVE EYA</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B5E3F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="glass nav">
+    <a class="brand" href="/"><span class="badge">WLE</span><span><small>TOMBOLA</small><b>WE LOVE EYA</b></span></a>
+    <div class="links"><a href="/">Accueil</a><a href="/ticket" aria-current="page">Mon ticket</a><a href="/resultats">Résultats</a></div>
+  </nav>
+
+  <div id="loading" class="glass sec" style="text-align:center">Chargement de ton ticket…</div>
+
+  <div id="none" class="glass sec hidden">
+    <h3>Aucun ticket sur ce téléphone</h3>
+    <p>Ton ticket s'ouvre avec le lien personnel affiché juste après ton paiement, sur le téléphone qui a payé. Si tu l'as perdu, demande à l'équipe de la tombola de te renvoyer ton lien.</p>
+    <a class="btn" href="/">PARTICIPER</a>
+  </div>
+
+  <div id="view" class="hidden">
+    <div class="tk-wrap rv float" id="tkHost"></div>
+    <div style="display:grid;gap:10px;grid-template-columns:1fr 1fr;max-width:760px;margin:18px auto 0">
+      <button class="btn" id="dl" style="margin:0">TÉLÉCHARGER</button>
+      <a class="btn ghost" id="verifyLink" style="margin:0">VÉRIFIER</a>
+    </div>
+
+    <section class="glass sec rv" style="max-width:760px;margin-left:auto;margin-right:auto">
+      <h3 style="display:flex;justify-content:space-between;align-items:center">Mes chances <span class="disp" style="font-size:30px;color:var(--yellow);text-shadow:0 2px 0 var(--gdeep)" id="ch">1 / 5</span></h3>
+      <p id="chTxt" style="font-size:14px"></p>
+      <div class="bar"><i id="barFill" style="width:0"></i></div>
+      <label class="l" for="refLink" style="margin-top:16px">Mon lien de parrainage</label>
+      <div class="copy"><input class="in" id="refLink" readonly><button class="btn sm" id="copyBtn">COPIER</button></div>
+      <a class="btn" id="wa" target="_blank" rel="noopener">PARTAGER SUR WHATSAPP</a>
+    </section>
+
+    <section class="glass sec rv" style="max-width:760px;margin-left:auto;margin-right:auto">
+      <h3>À garder en tête</h3>
+      <ul class="rules">
+        <li>Ce lien est personnel : ne le partage pas. Partage seulement ton lien de parrainage.</li>
+        <li>Télécharge ton ticket : le jour J, le gagnant présente son QR code et une pièce d'identité au nom du ticket.</li>
+        <li>Seuls les filleuls qui ont payé comptent. 3 filleuls = 1 chance de plus.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="msg" id="msg" role="alert" style="max-width:760px;margin:16px auto"></div>
+  <footer>Tombola WE LOVE EYA</footer>
+</div>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/html-to-image.js"></script>
+<script type="module" src="/assets/ticket.js"></script>
+</body>
+</html>

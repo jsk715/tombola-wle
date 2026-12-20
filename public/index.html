@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tombola WE LOVE EYA · Gagne ton ticket Standard</title>
+<meta name="description" content="500 FCFA le ticket. 2 gagnants repartent avec un ticket Standard pour le festival WE LOVE EYA, 26 et 27 décembre, Place de l'Amazone, Cotonou.">
+<meta name="theme-color" content="#0B5E3F">
+<meta property="og:title" content="Tombola WE LOVE EYA">
+<meta property="og:description" content="500 FCFA pour tenter de gagner ton ticket Standard du festival.">
+<link rel="preload" href="/assets/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="glass nav">
+    <a class="brand" href="/"><span class="badge">WLE</span><span><small>TOMBOLA</small><b>WE LOVE EYA</b></span></a>
+    <div class="links"><a href="/" aria-current="page">Accueil</a><a href="/ticket">Mon ticket</a><a href="/resultats">Résultats</a></div>
+  </nav>
+
+  <section class="hero">
+    <div class="rv">
+      <h1 class="big">GAGNE TON<br>TICKET <span>STANDARD</span></h1>
+      <p class="lead">500 FCFA le ticket. 2 gagnants repartent avec un ticket Standard pour le festival.</p>
+      <div class="chips"><span class="chip">26 &amp; 27 DÉC</span><span class="chip y">PLACE DE L'AMAZONE · COTONOU</span></div>
+      <div class="count" id="count" aria-label="Temps restant avant la fermeture"></div>
+      <p class="hint" style="margin-top:8px"><b id="nb">…</b> participants · fermeture des ventes le <b id="closeTxt">25 déc. à 18h</b></p>
+    </div>
+
+    <form class="glass card rv" id="form" novalidate autocomplete="on">
+      <h2>Participer <span class="chip">500 FCFA</span></h2>
+      <label class="l" for="name">Nom et prénoms</label>
+      <input class="in" id="name" name="name" maxlength="60" autocomplete="name" required placeholder="Ex. Koffi Mensah">
+      <label class="l" for="phone">Numéro Mobile Money</label>
+      <input class="in" id="phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="01 97 00 00 00">
+      <p class="hint">10 chiffres. Un seul ticket par numéro.</p>
+      <label class="l" for="ref">Code parrain (facultatif)</label>
+      <input class="in mono" id="ref" name="ref" maxlength="12" placeholder="ABC-XXXX">
+      <div class="hp" aria-hidden="true"><label>Site web<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" id="consent" required><span>J'accepte le <a href="#reglement">règlement</a> et l'utilisation de mon nom et numéro pour la tombola.</span></label>
+      <button class="btn" id="pay" type="submit">PAYER 500 FCFA</button>
+      <div class="msg" id="msg" role="alert"></div>
+      <p class="hint" style="margin-top:10px;text-align:center">Paiement sécurisé MTN MoMo · Moov Money via KkiaPay</p>
+    </form>
+  </section>
+
+  <section class="glass sec rv">
+    <h3>Comment ça marche</h3>
+    <div class="steps">
+      <div class="step"><b>1</b><p>Tu paies 500 FCFA par Mobile Money. Ton ticket à ton nom est créé dès que l'opérateur confirme le paiement.</p></div>
+      <div class="step"><b>2</b><p>Tu partages ton lien. Tous les 3 amis qui participent grâce à toi, tu gagnes une chance de plus (5 chances au maximum).</p></div>
+      <div class="step"><b>3</b><p>Le 25 décembre à 20h, tirage au sort en direct : 2 gagnants et 2 suppléants, publiés sur la page Résultats.</p></div>
+    </div>
+  </section>
+
+  <section class="glass sec rv" id="reglement">
+    <h3>Règlement</h3>
+    <ol class="rules">
+      <li>Un seul ticket par personne, bloqué par numéro de téléphone.</li>
+      <li>Le ticket n'est créé qu'après confirmation du paiement par l'opérateur. Il porte un numéro, un code unique signé et un QR code.</li>
+      <li>Chaque ticket donne 1 chance. Tous les 3 filleuls qui ont payé avec ton code, tu gagnes 1 chance de plus, jusqu'à 5 chances au total. L'auto-parrainage n'est pas pris en compte.</li>
+      <li>Ventes fermées le 25 décembre à 18h. La liste des participants est alors figée et son empreinte publiée.</li>
+      <li>Tirage le 25 décembre à 20h : 2 gagnants différents et 2 suppléants. Un gagnant injoignable 3 heures après l'annonce est remplacé par le suppléant suivant.</li>
+      <li>Le gagnant présente son ticket (QR code) et une pièce d'identité au même nom pour recevoir son ticket Standard.</li>
+      <li>Aucun remboursement, sauf paiement reçu après la fermeture ou erreur technique.</li>
+      <li>Données collectées : nom et numéro, utilisés uniquement pour la tombola et supprimés 30 jours après l'événement.</li>
+    </ol>
+  </section>
+  <footer>Tombola WE LOVE EYA · Paiements vérifiés côté serveur · Tirage public et vérifiable</footer>
+</div>
+<script src="https://cdn.kkiapay.me/k.js"></script>
+<script type="module" src="/assets/index.js"></script>
+</body>
+</html>
